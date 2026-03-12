@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NODUS // Systems Architecture Case Study</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        charcoal: '#09090b',
+                        parchment: '#F4F4F0',
+                        bauhaus: {
+                            red: '#E03C31',
+                            blue: '#005A9C',
+                            yellow: '#FFD100'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background-color: #09090b; }
+            .no-print { display: none; }
+            .print-block { break-inside: avoid; }
+        }
+        /* Smooth fade for the lightbox */
+        #lightbox { transition: opacity 0.2s ease-in-out; }
+    </style>
+</head>
+<body class="bg-charcoal text-parchment antialiased selection:bg-bauhaus-yellow selection:text-charcoal p-4 md:p-8 relative">
+
+    <div id="lightbox" class="no-print fixed inset-0 z-50 bg-[#09090b]/95 backdrop-blur-sm hidden items-center justify-center p-4 md:p-8 cursor-zoom-out opacity-0" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-zinc-500 hover:text-bauhaus-red font-mono text-sm uppercase tracking-widest transition-colors">[ CLOSE ]</button>
+        <img id="lightbox-img" src="" class="max-w-full max-h-full object-contain border border-zinc-800 shadow-2xl" />
+    </div>
+
+    <div class="max-w-6xl mx-auto border border-zinc-800 bg-charcoal relative shadow-2xl">
+        
+        <div class="flex w-full h-1 absolute top-0 left-0">
+            <div class="w-1/3 bg-bauhaus-blue"></div>
+            <div class="w-1/3 bg-bauhaus-red"></div>
+            <div class="w-1/3 bg-bauhaus-yellow"></div>
+        </div>
+
+        <header class="p-8 md:p-12 border-b border-zinc-800 flex flex-col md:flex-row justify-between items-start gap-8">
+            <div class="max-w-3xl">
+                <h1 class="font-black font-mono text-4xl md:text-6xl uppercase tracking-tighter mb-2">
+                    Nodus <span class="text-zinc-600 font-light">//</span> Engine
+                </h1>
+                <p class="font-mono text-bauhaus-yellow text-xs md:text-sm uppercase tracking-[0.2em] mb-8">
+                    Systems Architect & Frontend Engineer Case Study
+                </p>
+                <div class="space-y-4 text-sm md:text-base leading-relaxed text-zinc-300">
+                    <p><strong class="text-parchment">The Problem:</strong> Who do you want in your corner when working through something hard? Probably not a generic AI bot. Single-prompt interfaces encourage "outsourced reason."</p>
+                    <p><strong class="text-parchment">The Solution:</strong> A multi-agent cognitive engine powered by Gemini. It "wargames" questions through a panel of conflicting personas rooted in specific ideas and ways of seeing the world. It doesn't answer questions; it debates them.</p>
+                </div>
+            </div>
+            
+            <div class="no-print shrink-0 flex flex-col gap-3 w-full md:w-auto">
+                <a href="https://ai.studio/apps/1c3ce7e6-c1bb-492b-a8c1-418dcf10ce80" target="_blank" class="flex items-center justify-center gap-3 px-6 py-3 bg-bauhaus-yellow text-charcoal font-black font-mono text-xs uppercase tracking-widest hover:bg-parchment transition-colors border border-transparent">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    Launch Live App
+                </a>
+                <div class="flex gap-3">
+                    <a href="https://github.com/rookasgit/thecouncil" target="_blank" class="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-zinc-900 text-zinc-400 font-mono text-[10px] uppercase tracking-widest hover:text-parchment border border-zinc-800 hover:border-zinc-600 transition-colors">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path></svg>
+                        GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/feed/update/urn:li:activity:7436743905502478336/?originTrackingId=GPhqWl8AykbGswEVseN4lw%3D%3D" class="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-zinc-900 text-zinc-400 font-mono text-[10px] uppercase tracking-widest hover:text-bauhaus-blue border border-zinc-800 hover:border-bauhaus-blue transition-colors">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.16-3.66c-1.02 0-1.83.69-2.28 1.6h-.03v-1.36H9.41V18.5h3.62v-5.04c0-.33.02-.65.12-.89c.28-.67.92-1.35 2.01-1.35c1.42 0 2 1.08 2 2.66v4.62h3.34M6.48 8.51h-.03c-1.2 0-2-.8-2-1.82c0-1.03.82-1.82 2.05-1.82c1.22 0 2 .79 2 1.82c0 1.02-.78 1.82-2.02 1.82M8.3 18.5H4.66V10.2H8.3v8.3Z"></path></svg>
+                        Read Post
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-zinc-800">
+
+            <div class="print-block bg-charcoal p-8 md:p-10 col-span-1 md:col-span-2 flex flex-col h-full border-b border-zinc-800 md:border-b-0">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-2 h-2 bg-bauhaus-blue"></div>
+                    <h2 class="font-mono font-bold text-sm uppercase tracking-widest">Dialectic Task Forces: Real Thinkers</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 flex-1">
+                    <div class="space-y-4 text-zinc-400 text-sm leading-relaxed">
+                        <p><strong class="text-parchment">The Engine:</strong> A single injection triggers up to 6 distinct AI personas to debate the variable simultaneously in a parallel-processing boardroom.</p>
+                        <p><strong class="text-parchment">Fictionalized Reality:</strong> Users assemble panels of <em>actual thinkers</em> whose ideas they respect (e.g., Machiavelli vs. a Systems Engineer), rather than generic, sterile AI agents.</p>
+                        <p><strong class="text-parchment">Grounding & Verification:</strong> A "News Mode" injects live current events into the personas before the debate starts, while a dedicated Fact-Checker cross-references their claims against Live Web Search.</p>
+                    </div>
+                    <div class="w-full h-48 bg-zinc-900 border border-zinc-800 flex items-center justify-center overflow-hidden relative group cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+                        <div class="absolute inset-0 bg-bauhaus-blue/10 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-center justify-center">
+                            <span class="bg-charcoal px-3 py-1 font-mono text-[10px] uppercase border border-zinc-800 text-parchment">[ ENLARGE ]</span>
+                        </div>
+                        <img src="task-force.png" alt="Task Force UI" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen" />
+                        </div>
+                </div>
+            </div>
+
+            <div class="print-block bg-charcoal p-8 md:p-10 flex flex-col h-full">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-2 h-2 bg-bauhaus-red"></div>
+                    <h2 class="font-mono font-bold text-sm uppercase tracking-widest">Synthesis & Telemetry</h2>
+                </div>
+                <p class="text-zinc-400 text-[13px] leading-relaxed mb-6">
+                    A meta-agent (The Synthesizer) maps the friction. It extracts complex JSON payloads to render live Recharts (Heatmaps & Radar graphs), plotting the group's consensus across strategic axes.
+                </p>
+                <div class="mt-auto w-full aspect-square bg-zinc-900 border border-zinc-800 flex items-center justify-center overflow-hidden relative group cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+                    <div class="absolute inset-0 bg-bauhaus-red/10 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-center justify-center">
+                        <span class="bg-charcoal px-3 py-1 font-mono text-[10px] uppercase border border-zinc-800 text-parchment">[ ENLARGE ]</span>
+                    </div>
+                    <img src="radar-chart.png" alt="Radar Chart" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen" />
+                    </div>
+            </div>
+
+            <div class="print-block bg-charcoal p-8 md:p-10 col-span-1 md:col-span-3 border-t border-zinc-800">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-2 h-2 bg-bauhaus-yellow"></div>
+                    <h2 class="font-mono font-bold text-sm uppercase tracking-widest flex items-center">
+                        The Co-Creation Canvas
+                        <span class="ml-4 px-2 py-1 bg-bauhaus-yellow text-charcoal text-[9px] font-black tracking-widest">IN DEVELOPMENT</span>
+                    </h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="col-span-1 space-y-4 text-zinc-400 text-sm leading-relaxed">
+                        <p><strong class="text-parchment">Productive Resistance:</strong> Moving beyond "chat," the UI shifts the user from a passive reader to an active editor of a living document.</p>
+                        <p><strong class="text-parchment">Margin Notes Paradigm:</strong> Agents attach structured critiques and "provocations" directly to specific sentences in the user's draft.</p>
+                        <p><strong class="text-parchment">The Artifact Buffer:</strong> To solve mobile UX constraints, users "extract" modular thoughts while scrolling the War Room, storing them in a persistent slide-up drawer for later synthesis.</p>
+                    </div>
+                    <div class="col-span-1 md:col-span-2 w-full h-64 md:h-auto min-h-[250px] bg-zinc-900 border border-zinc-800 flex items-center justify-center overflow-hidden relative group cursor-zoom-in" onclick="openLightbox(this.querySelector('img').src)">
+                        <div class="absolute inset-0 bg-bauhaus-yellow/10 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-center justify-center">
+                            <span class="bg-charcoal px-3 py-1 font-mono text-[10px] uppercase border border-zinc-800 text-parchment">[ ENLARGE ]</span>
+                        </div>
+                        <img src="canvas-ui.png" alt="Canvas UI" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen" />
+                        </div>
+                </div>
+            </div>
+            
+            <div class="print-block bg-charcoal p-8 md:p-10 col-span-1 md:col-span-3 border-t border-zinc-800">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-2 h-2 bg-parchment"></div>
+                        <h2 class="font-mono font-bold text-sm uppercase tracking-widest">Visual Documentation</h2>
+                    </div>
+                    <span class="font-mono text-[10px] text-zinc-500 uppercase tracking-widest hidden md:block">Click any image to expand</span>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    
+                    <div class="aspect-[4/3] bg-zinc-900 border border-zinc-800 relative group cursor-zoom-in overflow-hidden flex items-center justify-center" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="gallery1.png" alt="Gallery Image 1" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen" />
+                        </div>
+                    
+                    <div class="aspect-[4/3] bg-zinc-900 border border-zinc-800 relative group cursor-zoom-in overflow-hidden flex items-center justify-center" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="gallery2.png" alt="Gallery Image 2" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen" />
+                        </div>
+
+                    <div class="aspect-[4/3] bg-zinc-900 border border-zinc-800 relative group cursor-zoom-in overflow-hidden flex items-center justify-center" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="gallery3.png" alt="Gallery Image 3" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen" />
+                        </div>
+
+                    <div class="aspect-[4/3] bg-zinc-900 border border-zinc-800 relative group cursor-zoom-in overflow-hidden flex items-center justify-center" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="gallery4.png" alt="Gallery Image 4" class="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen" />
+                        </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="p-8 border-t border-zinc-800 bg-zinc-900/50 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="max-w-2xl">
+                <p class="text-zinc-500 font-mono text-[11px] leading-relaxed uppercase tracking-wider mb-2">
+                    <strong class="text-parchment">Market Context:</strong> "Council" models are emerging rapidly (e.g., Perplexity, Karpathy's LLM OS). Nodus is a highly-opinionated, Brutalist take on this pattern, designed as a personal hobby project to explore cognitive architectures.
+                </p>
+                <p class="text-zinc-400 font-mono text-xs uppercase tracking-widest flex items-center gap-2 flex-wrap">
+                    <strong class="text-bauhaus-red">Orchestration Stack:</strong> 
+                    Google AI Studio <span class="text-zinc-600">/</span> Antigravity <span class="text-zinc-600">/</span> Cursor <span class="text-zinc-600">/</span> Claude <span class="text-zinc-600">/</span> Gemini
+                </p>
+            </div>
+            <div class="shrink-0">
+                <div class="px-4 py-2 border border-zinc-700 font-mono text-[10px] uppercase text-zinc-400 text-center">
+                    Artifact Ready<br/>
+                    <span class="text-parchment font-bold">Downloadable .MD Exports</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(src) {
+            if (!src) return; // Prevent empty clicks
+            lightboxImg.src = src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            // Small delay to trigger the fade-in
+            setTimeout(() => {
+                lightbox.classList.remove('opacity-0');
+                lightbox.classList.add('opacity-100');
+            }, 10);
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('opacity-100');
+            lightbox.classList.add('opacity-0');
+            // Wait for fade out to finish before hiding
+            setTimeout(() => {
+                lightbox.classList.remove('flex');
+                lightbox.classList.add('hidden');
+                lightboxImg.src = '';
+            }, 200);
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") closeLightbox();
+        });
+    </script>
+</body>
+</html>
